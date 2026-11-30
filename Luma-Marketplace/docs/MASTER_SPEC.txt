@@ -1,0 +1,1295 @@
+Luma Marketplace — Master Development Roadmap & AI Agent Implementation Prompt
+FULL-STACK DEVELOPMENT • NEXT.JS • TYPESCRIPT • SUPABASE • CLOUDFLARE R2 • POLAR • THREE.JS
+
+We'll structure this as a production-oriented development specification for your AI coding agent, with the standalone marketplace website built first and Luma Engine integration deferred until the web platform is functioning and tested.
+
+The most important instruction for the agent is repository isolation. Although the agent is currently working inside the Luma Engine C++ codebase, it must create the marketplace as a separate sibling project, not inside the engine repository.
+1. Final technology stack
+Layer	Selected technology
+Frontend and web application	Next.js, TypeScript, App Router
+Styling and components	Tailwind CSS, accessible UI components
+Database	Supabase PostgreSQL
+Authentication	Supabase Auth
+Asset storage	Cloudflare R2
+3D previews	Three.js
+Backend API	Next.js Route Handlers and server-side services
+Background jobs	Redis-backed BullMQ workers
+Search	PostgreSQL full-text initially; Meilisearch when needed
+Payments	Polar (polar.sh), subject to marketplace capability verification
+Asset validation	Sandboxed worker processes
+Hosting	Node.js-compatible deployment infrastructure
+Future engine integration	Native C++ HTTP client and import pipeline
+
+A critical payment consideration: Polar must be verified for third-party creator marketplace transactions, seller onboarding, revenue splits, payouts and the applicable permitted product types. A digital asset marketplace has different payment requirements from a conventional software subscription storefront. The architecture should therefore use a payment-provider abstraction rather than hard-coding Polar throughout the application.
+2. Repository and directory layout
+Assuming your existing Luma Engine repository lives in a parent development directory, the agent should create this structure:
+Development/
+│
+├── LumaEngine/                # Existing C++ engine
+│   └── ...                    # DO NOT MODIFY
+│
+└── Luma Marketplace/          # NEW standalone project
+    ├── apps/
+    │   ├── web/               # Next.js website
+    │   └── worker/            # Background processing
+    ├── packages/
+    │   ├── database/          # Schema and migrations
+    │   ├── shared/            # Shared types and validation
+    │   ├── marketplace-core/  # Business logic
+    │   └── ui/                # Reusable UI components
+    ├── infrastructure/
+    ├── scripts/
+    ├── docs/
+    ├── tests/
+    ├── .env.example
+    ├── package.json
+    ├── pnpm-workspace.yaml
+    └── README.md
+
+
+The agent should resolve the actual filesystem paths instead of assuming the engine directory is named LumaEngine.
+
+It must never create the marketplace within Engine/, Source/, Editor/, Plugins/ or any other engine-owned directory.
+3. Development phases
+01
+
+Repository Setup & Architecture
+
+Create the standalone project, workspace configuration, TypeScript tooling, environment validation and development scripts.
+
+
+02
+
+Design System & Website Shell
+
+Implement responsive layouts, marketplace navigation, reusable components, dark/light themes and loading/error states.
+
+
+03
+
+Database & Authentication
+
+Build the Supabase schema, RLS policies, user accounts, sessions, roles and account management.
+
+
+04
+
+Marketplace Catalog
+
+Create homepage discovery, category browsing, product detail pages, filters, search, collections and creator storefronts.
+
+
+05
+
+Universal Asset Uploads
+
+Build publisher upload workflows, Cloudflare R2 storage, format variants, asset metadata and validation pipelines.
+
+
+06
+
+Interactive Asset Previews
+
+Implement Three.js model previews, lighting controls, orbit camera, animations and secure preview generation.
+
+
+07
+
+Publisher Studio
+
+Develop creator profiles, draft listings, publishing, version management, analytics and moderation submissions.
+
+
+08
+
+Commerce & Licensing
+
+Integrate Polar where supported, entitlements, free asset claims, order records and secure licensed downloads.
+
+
+09
+
+Library & Download Delivery
+
+Implement purchased assets, favorites, collections, download history, version selection and signed file delivery.
+
+
+10
+
+Administration & Security
+
+Build product moderation, audit logs, reports, role permissions, file scanning and platform operations.
+
+
+11
+
+Testing, Performance & Deployment
+
+Run integration and end-to-end tests, configure production infrastructure, observability, backups and deployment.
+
+
+12
+
+Future Luma Engine Integration
+
+Only after the website is approved, build the native C++ marketplace client and editor panels in a separate workstream.
+
+
+
+The phases are implementation milestones, not instructions to create superficial mockups. Each milestone should include working functionality, validation, tests and documentation.
+4. Master AI agent implementation prompt
+Copy the following prompt into your coding agent. It is designed to give the agent a complete product specification, architectural requirements, implementation order and acceptance criteria.
+MASTER DEVELOPMENT PROMPT
+LUMA MARKETPLACE — FULL-STACK IMPLEMENTATION
+Project: Luma Marketplace
+Product Type: Multi-Platform Digital Asset Marketplace
+Primary Goal: Build a production-oriented marketplace website before any Luma Engine integration
+
+1. YOUR ROLE AND MISSION
+You are the lead full-stack software architect, senior TypeScript developer, database engineer, UI/UX engineer, and technical implementation agent responsible for developing Luma Marketplace.
+
+Luma Marketplace is an independent, multi-platform digital asset marketplace inspired by the functionality and quality of Epic Games' Fab marketplace.
+
+It is designed for developers, 3D artists, animators, game studios, technical artists, and other digital content creators.
+
+The marketplace must support assets intended for:
+- Luma Engine
+- Unity
+- Unreal Engine
+- Blender
+- Godot
+- Autodesk Maya
+- Autodesk 3ds Max
+- Cinema 4D
+- Houdini
+- Other compatible applications
+This is not an engine-exclusive marketplace.
+
+The marketplace must accept universal asset formats, including FBX, OBJ, GLB, glTF, USD and other supported interchange formats, alongside native application packages.
+
+Your primary mission is to build the complete standalone marketplace web platform first.
+
+Do not begin integrating it with the Luma Engine editor until the web platform has been implemented, tested, and explicitly approved.
+
+Do not create a static prototype or a frontend that merely simulates working functionality. Build actual backend services, persistent database models, authentication, uploads, storage, and real application workflows.
+
+Where external credentials, accounts, or approvals are unavailable, implement the integration boundaries, provide documented setup instructions, and report the blocked functionality accurately. Never pretend an external service is connected.
+
+2. CRITICAL REPOSITORY ISOLATION RULES
+You are currently operating within the Luma Engine C++ source repository.
+
+The marketplace MUST NOT be developed inside that repository.
+
+Before modifying files:
+1. Inspect the current working directory.
+2. Identify the actual Luma Engine repository root.
+3. Determine its parent directory.
+4. Create a new sibling directory named exactly:
+   Luma Marketplace
+5. Initialize the marketplace project inside that new directory.
+6. Verify that the marketplace is outside the Luma Engine repository.
+7. Do not modify existing engine source code.
+8. Do not modify existing engine build configurations.
+9. Do not install marketplace dependencies inside the engine repository.
+10. Do not introduce marketplace files into the engine Git history.
+If filesystem permissions prevent creating the sibling directory, stop and request access. Do not silently create the project inside the engine as a workaround.
+
+The marketplace must have its own package configuration, Git repository, environment variables, build pipeline, tests and documentation.
+
+3. REQUIRED TECHNOLOGY STACK
+Use the following technologies:
+
+Frontend:
+- Next.js with App Router
+- TypeScript with strict typing
+- React
+- Tailwind CSS
+- Accessible UI components
+- Lucide icons
+- React Hook Form
+- Zod validation
+Backend:
+- Next.js Route Handlers
+- Server-side services and repositories
+- REST API with OpenAPI documentation
+- Versioned API endpoints
+- Server-side authorization and validation
+Database:
+- Supabase PostgreSQL
+- Supabase Auth
+- PostgreSQL migrations
+- Row Level Security where applicable
+- Appropriate indexes and constraints
+Asset Storage:
+- Cloudflare R2
+- S3-compatible storage client
+- Presigned upload URLs
+- Private asset storage
+- Signed, short-lived download access
+3D Preview:
+- Three.js
+- OrbitControls
+- GLTFLoader
+- Appropriate model format conversion where necessary
+- WebGL rendering
+- Preview thumbnails and screenshots
+Background Processing:
+- Redis
+- BullMQ
+- Dedicated worker application
+- Retry and dead-letter handling
+- Job status tracking
+Payments:
+- Polar
+- Polar checkout and webhook integration
+- Payment-provider abstraction
+- Order and entitlement management
+Search:
+- PostgreSQL full-text search initially
+- Search abstraction permitting Meilisearch integration later
+Tooling:
+- pnpm workspaces
+- ESLint
+- Prettier
+- Vitest
+- Playwright
+- GitHub Actions or equivalent CI
+- Docker Compose for local supporting services
+Use compatible, maintained versions. Inspect current official documentation before selecting APIs or packages. Do not rely on outdated implementation examples.
+
+Do not add Django or Python backend services unless explicitly requested. The selected application stack is Next.js and TypeScript.
+
+4. PROJECT STRUCTURE
+Create a clean monorepo:
+
+Luma Marketplace/
+- apps/web
+- apps/worker
+- packages/database
+- packages/shared
+- packages/marketplace-core
+- packages/ui
+- infrastructure
+- scripts
+- docs
+- tests
+Inside the web application, organize source code into:
+- app
+- components
+- features
+- hooks
+- lib
+- services
+- repositories
+- providers
+- types
+- styles
+Separate domain logic from presentation components.
+
+Do not place complex payment, storage, licensing or database operations directly inside React components.
+
+Use shared types and validation schemas between the frontend, API and workers.
+
+5. PRODUCT DESIGN REQUIREMENTS
+The marketplace must look and behave like a premium commercial digital asset marketplace.
+
+Use Fab as a functional reference, but create an original Luma visual identity.
+
+Visual direction:
+- Professional, modern interface
+- Dark-first design
+- Optional light theme
+- Clean typography
+- Strong visual hierarchy
+- High-quality asset thumbnails
+- Responsive grids
+- Smooth, restrained transitions
+- Consistent spacing
+- Accessible contrast
+- Excellent desktop and mobile layouts
+Avoid generic dashboard styling for the public storefront.
+
+The marketplace should feel like a dedicated creative asset platform, not an ordinary e-commerce template.
+
+Create a reusable design system with:
+- Buttons
+- Inputs
+- Dropdowns
+- Modals
+- Dialogs
+- Cards
+- Asset cards
+- Navigation menus
+- Tabs
+- Tooltips
+- Toast notifications
+- Pagination
+- Skeleton loading
+- Empty states
+- Error states
+- File upload components
+- Image galleries
+- Pricing displays
+- Compatibility indicators
+- Rating displays
+- License selectors
+- Data tables
+- Charts
+- Form controls
+All interactive controls must perform meaningful actions.
+
+Do not implement decorative buttons with no behavior.
+
+6. WEBSITE NAVIGATION AND PAGES
+Build the following public pages:
+
+Homepage:
+- Hero section
+- Featured assets
+- Trending products
+- New releases
+- Popular free assets
+- Featured creators
+- Curated collections
+- Categories
+- Software compatibility browsing
+- Marketplace announcements
+Discover:
+- All assets
+- Search
+- Advanced filters
+- Sorting
+- Grid/list layouts
+- Pagination
+- Recommended assets
+Categories:
+- 3D Models
+- Characters
+- Vehicles
+- Environments
+- Architecture
+- Props
+- Materials
+- Textures
+- Decals
+- Animations
+- Motion Capture
+- Audio
+- Sound Effects
+- Music
+- VFX
+- Shaders
+- Tools
+- Plugins
+- Scripts
+- UI Assets
+- Templates
+- Complete Projects
+Software browsing:
+- Luma Engine
+- Unity
+- Unreal Engine
+- Blender
+- Godot
+- Maya
+- 3ds Max
+- Cinema 4D
+- Houdini
+- Other Software
+Product detail:
+- Product title
+- Publisher
+- Price
+- Rating
+- Reviews
+- Screenshots
+- Video previews
+- Interactive 3D preview
+- Description
+- Features
+- Technical specifications
+- Available formats
+- Supported applications
+- Version compatibility
+- Dependencies
+- License information
+- File sizes
+- Update history
+- Documentation
+- Add to Cart
+- Buy Now
+- Claim Free
+- Add to Wishlist
+- Report Product
+- Related products
+Creator storefront:
+- Creator branding
+- Profile
+- Biography
+- Published products
+- Ratings
+- Collections
+- Creator links
+- Follow functionality
+Informational pages:
+- About
+- Contact
+- Help Center
+- Publishing Guidelines
+- License Terms
+- Privacy Policy
+- Terms of Service
+- Refund Policy
+- Copyright Reporting
+Legal policy content must be clearly marked for legal review before public launch.
+
+7. USER AUTHENTICATION AND ACCOUNTS
+Implement Supabase Auth.
+
+Support:
+- Email registration
+- Email login
+- Password reset
+- Email verification
+- Session management
+- OAuth providers where configured
+- Secure logout
+- Account settings
+- Profile management
+- Avatar uploads
+- Notification preferences
+- Account deletion workflow
+- Publisher account application
+Define roles:
+- Customer
+- Publisher
+- Moderator
+- Administrator
+- Super Administrator
+Enforce authorization on the server.
+
+Never trust a role supplied by the browser.
+
+Create appropriate database policies and authorization tests.
+
+8. UNIVERSAL ASSET FORMAT SYSTEM
+The marketplace must support multiple downloadable files and format variants under one product listing.
+
+For example, one product may include:
+- vehicle.fbx
+- vehicle.glb
+- vehicle.obj
+- vehicle.blend
+- vehicle.unitypackage
+- vehicle.lumapack
+The publisher does not need to provide every format.
+
+Support format families:
+
+Universal 3D:
+- FBX
+- OBJ
+- GLB
+- glTF
+- USD
+- USDZ
+- DAE
+Native:
+- LUMAPACK
+- BLEND
+- Unity packages and project archives
+- Unreal project and content packages
+- Godot project packages
+Textures:
+- PNG
+- JPG
+- TGA
+- TIFF
+- EXR
+- HDR
+- DDS
+- KTX2
+Animations:
+- FBX
+- BVH
+- glTF/GLB
+Audio:
+- WAV
+- MP3
+- OGG
+- FLAC
+Tools:
+- Supported scripts
+- Plugin archives
+- Engine extensions
+Do not assume a file extension alone proves compatibility.
+
+Store compatibility as explicit metadata.
+
+Each format variant must track:
+- Unique ID
+- Product ID
+- Format
+- Version
+- File size
+- File checksum
+- Storage object key
+- Supported software
+- Supported software versions
+- Dependencies
+- Upload status
+- Validation status
+- Publication status
+Support uploading a complete native project archive where individual native files are insufficient.
+
+Do not automatically convert native Unity, Unreal, or Blender projects into other native project formats.
+
+9. PUBLISHER STUDIO
+Build a complete creator dashboard.
+
+Publisher onboarding:
+- Creator profile
+- Display name
+- Publisher slug
+- Description
+- Avatar
+- Banner
+- Contact information
+- Verification status
+- Payment onboarding status
+Product creation:
+- Product name
+- Description
+- Category
+- Tags
+- Screenshots
+- Videos
+- Preview model
+- Software compatibility
+- File formats
+- Technical specifications
+- Price
+- License
+- Documentation
+Product lifecycle:
+- Draft
+- Submitted
+- In Review
+- Approved
+- Published
+- Rejected
+- Suspended
+- Archived
+Support:
+- Save drafts
+- Edit listings
+- Upload additional formats
+- Replace files
+- Publish new versions
+- Write release notes
+- View product statistics
+- Track downloads
+- Track sales
+- Respond to reviews
+- View moderation feedback
+Build an asset upload manager supporting:
+- Multiple files
+- Large uploads
+- Multipart uploads
+- Progress indicators
+- Retry
+- Cancellation
+- File validation
+- Resume support where technically available
+- Upload recovery
+Do not route large asset files through the Next.js application server.
+
+Use direct-to-R2 upload flows with server-issued permissions.
+
+10. CLOUDFLARE R2 STORAGE ARCHITECTURE
+Create separate storage areas for:
+- Original uploaded assets
+- Published downloadable assets
+- Product screenshots
+- Preview videos
+- Generated thumbnails
+- Generated preview models
+- Temporary processing files
+Use private storage for downloadable paid assets.
+
+Never expose R2 secret credentials to the browser.
+
+Implement:
+- Short-lived presigned URLs
+- Multipart uploads
+- Checksum verification
+- Object metadata
+- Storage quotas
+- Cleanup of abandoned uploads
+- Download authorization
+- Secure object key generation
+- File retention rules
+- Storage usage monitoring
+The backend must verify ownership or entitlement before issuing a paid download URL.
+
+Keep downloadable objects private.
+
+11. BACKGROUND WORKER SYSTEM
+Implement a dedicated worker service using BullMQ.
+
+Create job types for:
+- Upload finalization
+- File verification
+- Archive inspection
+- Malware scanning
+- Metadata extraction
+- 3D preview preparation
+- Thumbnail generation
+- Video processing
+- Search indexing
+- Notification delivery
+- Storage cleanup
+- Analytics aggregation
+Each job must track:
+- Job ID
+- Job type
+- Current state
+- Progress
+- Retry count
+- Error information
+- Timestamps
+Use retry policies and idempotent processing.
+
+Untrusted asset files must be inspected in isolated processes with strict memory, CPU, disk and execution limits.
+
+Never execute uploaded scripts or native plugins during ordinary asset validation.
+
+An asset must not become publicly downloadable until required checks have passed.
+
+If malware scanning infrastructure is unavailable, retain the asset in quarantine and report the missing dependency rather than bypassing validation.
+
+12. THREE.JS ASSET PREVIEW SYSTEM
+Build an interactive 3D asset viewer.
+
+Core features:
+- Orbit camera
+- Zoom
+- Pan
+- Reset camera
+- Fit model to view
+- Background presets
+- Lighting presets
+- Grid toggle
+- Wireframe mode
+- Material inspection
+- Animation playback
+- Fullscreen mode
+- Loading progress
+- Error handling
+Support GLB/glTF as the primary web preview representation.
+
+For other formats, generate an appropriate preview derivative where a safe, reliable conversion path exists.
+
+Do not expose original paid asset files as public previews.
+
+Preview derivatives must be separate from downloadable originals.
+
+Apply appropriate geometry, texture, memory and file-size limits.
+
+If preview generation fails, show publisher screenshots and a clear fallback state.
+
+13. SEARCH AND DISCOVERY
+Implement a functional search system.
+
+Search by:
+- Product name
+- Description
+- Tags
+- Category
+- Publisher
+- Software compatibility
+- File format
+Filters:
+- Free/Paid
+- Price range
+- Category
+- File format
+- Supported software
+- Software version
+- License
+- Rating
+- Date published
+- Asset specifications
+Sorting:
+- Relevance
+- Newest
+- Popular
+- Most downloaded
+- Highest rated
+- Price low to high
+- Price high to low
+Use indexed, paginated queries.
+
+Never load the entire catalog into browser memory for filtering.
+
+Create a search service abstraction so PostgreSQL search can later be replaced or supplemented with Meilisearch.
+
+14. SHOPPING CART AND CHECKOUT
+Implement:
+- Shopping cart
+- Add/remove items
+- Cart persistence
+- Price calculations
+- Checkout initialization
+- Checkout success and cancellation pages
+- Order records
+- Purchase history
+- Refund status
+- Free product claiming
+- Product entitlements
+Use Polar as the preferred payment integration.
+
+However, before implementing paid third-party sales, investigate and document whether Polar supports:
+- The intended marketplace business model
+- Third-party publisher sales
+- Seller onboarding
+- Publisher payouts
+- Revenue splitting
+- Applicable merchant-of-record arrangements
+- One-time digital asset purchases
+- Supported seller jurisdictions
+Do not assume these capabilities exist.
+
+If Polar does not support the required marketplace model, do not fabricate payment functionality.
+
+Implement a PaymentProvider interface and complete the free-product acquisition workflow first.
+
+Use Polar sandbox/testing facilities where supported.
+
+The final paid commerce implementation must be approved against the provider's actual capabilities.
+
+15. LICENSING AND ENTITLEMENTS
+Create a licensing system supporting configurable license products.
+
+Initial license types:
+- Standard Commercial
+- Extended Commercial
+- Editorial
+- Custom
+These are proposed license categories and require legal review.
+
+Each purchase or free claim must create an entitlement record.
+
+Track:
+- User
+- Product
+- License
+- Order
+- Acquisition date
+- License snapshot
+- Entitlement status
+A product must remain accessible according to the applicable license even if the publisher later changes the listing.
+
+Support license documentation and downloadable receipts.
+
+Do not assume refunds automatically revoke every usage right; implement the policy approved for each license type.
+
+16. MY LIBRARY
+Build a complete personal asset library.
+
+Features:
+- Owned assets
+- Free claimed assets
+- Purchased assets
+- Wishlist
+- Favorites
+- Collections
+- Download history
+- Available formats
+- Available versions
+- Update history
+- License details
+- Download controls
+Allow users to select which provided format they want to download.
+
+Do not force users to download an entire multi-format package when they only need one format.
+
+Support secure download initiation with entitlement verification.
+
+17. RATINGS, REVIEWS AND COMMUNITY
+Implement:
+- Product ratings
+- Written reviews
+- Review editing
+- Review reporting
+- Publisher responses
+- Helpful votes
+- Moderation queues
+- Verified purchase indicators
+- Creator following
+- Wishlist
+- Curated collections
+Prevent unauthorized users from posting verified-purchase reviews.
+
+Implement rate limits and abuse prevention.
+
+18. ADMINISTRATION DASHBOARD
+Build a separate, protected administration area.
+
+Required modules:
+
+Overview:
+- Total users
+- Active publishers
+- Published assets
+- Pending reviews
+- Download statistics
+- Revenue statistics when available
+Products:
+- Review submissions
+- Approve/reject listings
+- Suspend products
+- Inspect metadata
+- View scan results
+- Review version updates
+Users:
+- Search accounts
+- Review roles
+- Suspend accounts
+- Manage publisher verification
+Commerce:
+- View orders
+- Review payment events
+- Investigate disputes
+- Inspect entitlement records
+Storage:
+- View R2 usage
+- Track processing failures
+- Monitor upload queues
+Operations:
+- Audit logs
+- System health
+- Background jobs
+- Feature flags
+- Platform settings
+Every privileged action must be logged.
+
+19. DATABASE DESIGN
+Design a normalized PostgreSQL schema.
+
+At minimum, consider:
+
+Identity:
+- profiles
+- user_roles
+- publisher_profiles
+- publisher_members
+Catalog:
+- categories
+- products
+- product_media
+- product_tags
+- tags
+- product_versions
+- asset_variants
+- software_platforms
+- compatibility_records
+- product_dependencies
+- product_specifications
+Storage:
+- upload_sessions
+- stored_objects
+- asset_processing_jobs
+Commerce:
+- carts
+- cart_items
+- orders
+- order_items
+- payment_events
+- licenses
+- entitlements
+- download_events
+Community:
+- reviews
+- review_votes
+- wishlists
+- collections
+- collection_items
+- publisher_follows
+Operations:
+- moderation_cases
+- reports
+- notifications
+- audit_logs
+- platform_settings
+Define primary keys, foreign keys, unique constraints, indexes, timestamps and deletion behavior.
+
+Use transactions for multi-step operations.
+
+Make payment webhook processing idempotent.
+
+Never use floating-point values for monetary amounts. Store minor currency units or another exact monetary representation.
+
+Create repeatable migrations and seed data.
+
+Seed data must be clearly identified as demonstration content.
+
+20. API DESIGN
+Implement versioned API endpoints under /api/v1.
+
+Organize APIs around:
+- Authentication/session
+- User profiles
+- Products
+- Categories
+- Search
+- Publishers
+- Uploads
+- Asset variants
+- Previews
+- Carts
+- Checkout
+- Orders
+- Entitlements
+- Library
+- Downloads
+- Reviews
+- Collections
+- Notifications
+- Administration
+Provide consistent response structures and error codes.
+
+Implement:
+- Input validation
+- Authorization
+- Rate limiting
+- Pagination
+- Structured errors
+- Request IDs
+- Idempotency where needed
+- OpenAPI documentation
+Keep future Luma Engine integration in mind when designing APIs.
+
+The future C++ client must be able to authenticate, browse products, retrieve library information, and request authorized downloads through documented endpoints.
+
+Do not implement that client yet.
+
+21. SECURITY REQUIREMENTS
+Implement defense-in-depth security.
+
+Required controls:
+- Server-side authorization
+- Database access policies
+- Secure session handling
+- CSRF protection where applicable
+- XSS prevention
+- Input validation
+- Rate limiting
+- Private storage
+- Signed downloads
+- Secure upload finalization
+- File type verification
+- Archive extraction limits
+- Path traversal protection
+- Malware scanning
+- Safe preview processing
+- Webhook signature verification
+- Secret management
+- Audit logging
+- Dependency scanning
+- Security headers
+Never expose Supabase service-role credentials, Polar secrets, R2 secrets or Redis credentials to the browser.
+
+Do not trust user-supplied prices, product ownership, file paths or entitlement claims.
+
+22. PERFORMANCE REQUIREMENTS
+Optimize for a marketplace containing thousands of products and large downloadable assets.
+
+Implement:
+- Server rendering where appropriate
+- Image optimization
+- Lazy loading
+- Pagination
+- CDN delivery
+- Database indexing
+- Query optimization
+- Caching
+- Background processing
+- Responsive images
+- Code splitting
+- Efficient 3D viewer loading
+Avoid loading Three.js on pages that do not require 3D previews.
+
+Keep public product pages search-engine friendly.
+
+23. TESTING REQUIREMENTS
+Implement automated tests for:
+
+Authentication:
+- Registration
+- Login
+- Authorization
+- Role restrictions
+Catalog:
+- Product creation
+- Product publication
+- Search
+- Filtering
+- Compatibility metadata
+Uploads:
+- Valid uploads
+- Invalid files
+- Multipart uploads
+- Upload cancellation
+- Checksum mismatch
+- Unauthorized upload finalization
+Commerce:
+- Free claims
+- Duplicate claims
+- Cart behavior
+- Checkout initialization
+- Webhook replay
+- Entitlement creation
+Downloads:
+- Authorized downloads
+- Unauthorized downloads
+- Expired signed URLs
+- Version selection
+Security:
+- Permission escalation attempts
+- Path traversal
+- Invalid webhook signatures
+- Upload abuse
+- Malicious archives
+End-to-end workflows:
+- User signs up
+- Publisher creates listing
+- Publisher uploads asset
+- Asset is reviewed
+- Product is published
+- Customer discovers asset
+- Customer claims free asset
+- Asset appears in library
+- Customer downloads asset
+Do not report a test as passing unless it actually ran successfully.
+
+24. DEVELOPMENT PHASES AND ACCEPTANCE CRITERIA
+PHASE 1 — FOUNDATION
+
+Create the standalone repository, workspace, tooling and initial architecture.
+
+Acceptance:
+- Project is outside Luma Engine
+- Dependencies install
+- Development server starts
+- TypeScript checks pass
+- Linting passes
+- Environment template exists
+PHASE 2 — DESIGN SYSTEM
+
+Build navigation, layout components, themes and reusable UI.
+
+Acceptance:
+- Responsive layouts work
+- No broken navigation
+- Reusable components exist
+- Accessibility basics are implemented
+PHASE 3 — DATABASE AND AUTHENTICATION
+
+Implement database migrations, roles and Supabase Auth.
+
+Acceptance:
+- Users can register and log in
+- Sessions persist correctly
+- Roles are enforced
+- Database migrations work
+PHASE 4 — CATALOG
+
+Build real product listings, browsing, categories, search and product details.
+
+Acceptance:
+- Products persist in PostgreSQL
+- Search queries the database
+- Filters work
+- Product pages load real records
+PHASE 5 — STORAGE AND UPLOADS
+
+Implement publisher asset uploads and Cloudflare R2 integration.
+
+Acceptance:
+- Files upload to R2
+- Upload progress is visible
+- Upload records persist
+- Invalid files are rejected
+- Private assets are not publicly accessible
+PHASE 6 — PREVIEWS
+
+Implement Three.js and preview processing.
+
+Acceptance:
+- Supported models can be previewed
+- Orbit/zoom/pan work
+- Viewer failures are handled
+- Private original assets remain protected
+PHASE 7 — PUBLISHER STUDIO
+
+Implement publisher workflows and listing management.
+
+Acceptance:
+- Publishers create and edit drafts
+- Upload multiple formats
+- Submit products for review
+- Publish new versions after approval
+PHASE 8 — COMMERCE
+
+Implement cart, free claims, entitlement management and the verified Polar integration.
+
+Acceptance:
+- Free claims work end-to-end
+- Entitlements are stored correctly
+- Checkout works in supported test mode
+- Webhooks are verified and idempotent
+- Unsupported marketplace payout requirements are clearly documented
+PHASE 9 — LIBRARY AND DOWNLOADS
+
+Implement owned assets and secure delivery.
+
+Acceptance:
+- Acquired products appear in My Library
+- Users select available formats
+- Authorized downloads work
+- Unauthorized downloads are denied
+PHASE 10 — ADMINISTRATION
+
+Implement moderation, reporting and operational tools.
+
+Acceptance:
+- Admin roles are enforced
+- Product moderation works
+- Audit events are recorded
+- Processing failures are visible
+PHASE 11 — PRODUCTION HARDENING
+
+Complete testing, deployment configuration and operational documentation.
+
+Acceptance:
+- Production build succeeds
+- Critical automated tests pass
+- Secrets are externalized
+- Database migrations are documented
+- Backup and recovery procedures exist
+- Known limitations are recorded
+PHASE 12 — ENGINE INTEGRATION
+
+DO NOT EXECUTE THIS PHASE YET.
+
+Future scope:
+- Native C++ marketplace client
+- Luma Engine editor marketplace panel
+- Account login
+- Product browsing
+- Library synchronization
+- Download manager
+- Asset importers
+- Content Browser integration
+This phase requires separate approval after the standalone website is operational.
+
+25. IMPLEMENTATION WORKFLOW
+Follow this workflow throughout development:
+1. Inspect the environment and existing repository.
+2. Create the standalone marketplace directory.
+3. Establish the architecture.
+4. Create the roadmap and task tracking documents.
+5. Implement one phase at a time.
+6. Run relevant checks after each phase.
+7. Fix failures before moving forward.
+8. Document completed functionality.
+9. Record external-service blockers.
+10. Continue to the next phase when its prerequisites are satisfied.
+Do not stop after generating the project skeleton.
+
+Do not replace backend functionality with mock data and call the feature complete.
+
+Use mock data only for explicit development previews, demonstrations and tests.
+
+Do not overwrite existing user configuration or files without checking.
+
+Never commit secrets.
+
+26. REQUIRED DOCUMENTATION
+Create:
+- README.md
+- docs/ARCHITECTURE.md
+- docs/ROADMAP.md
+- docs/DATABASE.md
+- docs/API.md
+- docs/ASSET_FORMATS.md
+- docs/STORAGE.md
+- docs/PUBLISHING.md
+- docs/PAYMENTS.md
+- docs/SECURITY.md
+- docs/DEPLOYMENT.md
+- docs/ENGINE_INTEGRATION_FUTURE.md
+- docs/TESTING.md
+Maintain an implementation status document containing:
+- Completed features
+- In-progress features
+- Blocked features
+- Pending credentials
+- Tests executed
+- Known issues
+- Next development tasks
+
+27. FINAL DELIVERY REQUIREMENTS
+The finished website must provide:
+1. A complete public marketplace storefront.
+2. Working authentication and user accounts.
+3. Real product catalog and search.
+4. Universal asset format support.
+5. Publisher onboarding and product management.
+6. Secure Cloudflare R2 uploads.
+7. Asset processing and validation.
+8. Interactive 3D previews.
+9. Free asset claiming.
+10. A working personal asset library.
+11. Secure authorized downloads.
+12. Reviews, ratings and collections.
+13. A protected administration dashboard.
+14. Polar commerce integration to the extent supported and verified.
+15. Automated tests and deployment documentation.
+The final deliverable must be an actual functioning web application, not a design-only prototype.
+
+Any functionality requiring unavailable credentials, provider approvals, or external infrastructure must be identified explicitly.
+
+Do not claim production readiness until security, payment, storage, operational and end-to-end acceptance criteria have been satisfied.
+
+28. BEGIN IMPLEMENTATION
+Start now.
+
+First, inspect the current filesystem and identify the Luma Engine repository root.
+
+Create the separate sibling directory named Luma Marketplace.
+
+Initialize the standalone Next.js/TypeScript monorepo inside that directory.
+
+Implement Phase 1 completely, validate the setup, and establish the project architecture.
+
+Then proceed through the website development phases in dependency order.
+
+Do not modify Luma Engine.
+
+Do not begin native C++ marketplace integration.
+
+The immediate priority is to deliver the complete Luma Marketplace web platform.
+
+
+
+
+5. Important implementation note about Polar
+Polar currently advertises checkout, billing, merchant-of-record services and payouts for its supported merchant model. However, those features alone do not establish that it supports a marketplace where many independent publishers sell assets and receive their own revenue shares. 
+Polar
+
+
+Before your agent implements paid third-party listings, it should confirm that specific business arrangement with Polar.
+
+Official resources: Polar and Polar documentation.

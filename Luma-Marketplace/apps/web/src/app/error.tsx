@@ -1,0 +1,1 @@
+'use client';export default function ErrorPage({reset}:{reset:()=>void}){return <section className="empty"><h2>This page is temporarily unavailable</h2><p>Please try loading it again.</p><button className="btn" onClick={reset}>Retry</button></section>}

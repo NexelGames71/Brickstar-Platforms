@@ -1,0 +1,33 @@
+{
+  "name": "luma-marketplace",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@electric-sql/pglite": "latest",
+    "@types/node": "latest",
+    "vitest": "latest",
+    "prettier": "latest",
+    "tsx": "latest",
+    "typescript": "~5.9.3",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.4.6"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @luma/web dev",
+    "build": "pnpm --filter @luma/web build",
+    "start": "pnpm --filter @luma/web start",
+    "worker": "pnpm --filter @luma/worker start",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "format": "prettier --write .",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs"
+  }
+}

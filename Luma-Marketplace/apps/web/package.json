@@ -1,0 +1,37 @@
+{
+  "name": "@luma/web",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "latest",
+    "zod": "latest",
+    "react-hook-form": "latest",
+    "@hookform/resolvers": "latest",
+    "three": "latest",
+    "lucide-react": "latest",
+    "@noble/hashes": "latest",
+    "@fontsource-variable/space-grotesk": "latest",
+    "@fontsource-variable/inter": "latest",
+    "next": "^16.4.6",
+    "@luma/core": "workspace:*",
+    "@luma/shared": "workspace:*",
+    "@luma/ui": "workspace:*",
+    "@electric-sql/pglite": "0.5.17"
+  },
+  "devDependencies": {
+    "@types/three": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@tailwindcss/postcss": "latest",
+    "tailwindcss": "latest"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
+  }
+}

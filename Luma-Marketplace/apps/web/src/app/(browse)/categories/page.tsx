@@ -1,0 +1,2 @@
+import {categories,platforms} from '@luma/shared';import Link from 'next/link';import {Heading} from '@luma/ui';import {CategoryStrip} from '@/components/Catalog';
+export default function Categories(){return <><Heading overline="DISCOVERY" title="Browse categories"/><CategoryStrip/><div className="tiles">{categories.map(c=><Link key={c} href={'/discover?category='+encodeURIComponent(c)}>{c}</Link>)}</div><Heading title="Browse by software"/><div className="tiles">{platforms.map(c=><Link key={c} href={'/discover?software='+encodeURIComponent(c)}>{c}</Link>)}</div></>}

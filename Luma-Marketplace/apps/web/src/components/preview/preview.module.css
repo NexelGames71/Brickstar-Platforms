@@ -1,0 +1,87 @@
+.panel {
+  border: 1px solid #414354;
+  background: #20212b;
+  color: #f4f3fa;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-height: 220px;
+  background: #262935;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px;
+  background: linear-gradient(transparent 40%, #14141bb5);
+  text-align: center;
+}
+.panel button,
+.panel select {
+  font: inherit;
+  color: inherit;
+  padding: 0.45rem 0.75rem;
+  background: #383a47;
+  border: 1px solid #646777;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.overlay button {
+  background: #f1edff;
+  color: #272036;
+  font-weight: 650;
+  padding: 0.6rem 1rem;
+  border-color: transparent;
+}
+.panel :focus-visible {
+  outline: 3px solid #bca3ff;
+  outline-offset: -3px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.tools {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+.tools input {
+  accent-color: #bf9aff;
+}
+.tools li {
+  list-style: none;
+}
+.tools summary {
+  cursor: pointer;
+}
+.swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid #827f91;
+}
+.panel:fullscreen {
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.panel:fullscreen .viewport {
+  flex: 1 0 45%;
+  aspect-ratio: auto;
+}

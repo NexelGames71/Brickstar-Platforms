@@ -1,0 +1,42 @@
+services:
+  signatures:
+    build: .
+    user: clamav
+    command:
+      [
+        "freshclam",
+        "--daemon",
+        "--foreground=true",
+        "--checks=6",
+        "--stdout",
+        "--log=/tmp/freshclam.log",
+        "--pid=/tmp/freshclam.pid",
+      ]
+    restart: unless-stopped
+    volumes: ["signatures:/var/lib/clamav"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,nosuid,nodev,noexec"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 1g
+    cpus: 0.75
+  scanner:
+    build: .
+    environment:
+      ASSET_SCANNER_TOKEN: ${ASSET_SCANNER_TOKEN:?A private scanner credential of at least 32 characters is required}
+    restart: unless-stopped
+    ports: ["127.0.0.1:8091:8091"]
+    networks: [isolated]
+    volumes: ["signatures:/var/lib/clamav:ro"]
+    read_only: true
+    tmpfs: ["/tmp:size=700m,nosuid,nodev,noexec,mode=1777"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 40
+    cpus: 1.5
+    mem_limit: 2500m
+volumes:
+  signatures:
+networks:
+  isolated:
+    internal: true

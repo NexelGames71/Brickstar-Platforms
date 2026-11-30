@@ -1,0 +1,209 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Luma Lab demo asset generator"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Glacier blue metal",
+      "mesh": 0,
+      "translation": [
+        -3.375,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Seafoam polymer",
+      "mesh": 1,
+      "translation": [
+        -1.125,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Porous turquoise stone",
+      "mesh": 2,
+      "translation": [
+        1.125,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Frosted charcoal",
+      "mesh": 3,
+      "translation": [
+        3.375,
+        1,
+        0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "Glacier blue metal",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.06,
+          0.29,
+          0.44,
+          1
+        ],
+        "metallicFactor": 0.94,
+        "roughnessFactor": 0.22
+      }
+    },
+    {
+      "name": "Seafoam polymer",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.17,
+          0.61,
+          0.51,
+          1
+        ],
+        "metallicFactor": 0.02,
+        "roughnessFactor": 0.28
+      }
+    },
+    {
+      "name": "Porous turquoise stone",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.23,
+          0.43,
+          0.41,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.93
+      }
+    },
+    {
+      "name": "Frosted charcoal",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.05,
+          0.09,
+          0.11,
+          1
+        ],
+        "metallicFactor": 0.53,
+        "roughnessFactor": 0.65
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 2
+        }
+      ]
+    },
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 3
+        }
+      ]
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 3912,
+      "uri": "data:application/octet-stream;base64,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dACGAIUAhQCGAJcAhgCYAJcAlwCYAKMAAAAJAAgACAAJABoACQAbABoAGgAbACwAGwAtACwALAAtAD4ALQA/AD4APgA/AFAAPwBRAFAAUABRAGIAUQBjAGIAYgBjAHQAYwB1AHQAdAB1AIYAdQCHAIYAhgCHAJgAhwCZAJgAmACZAKMAAAAKAAkACQAKABsACgAcABsAGwAcAC0AHAAuAC0ALQAuAD8ALgBAAD8APwBAAFEAQABSAFEAUQBSAGMAUgBkAGMAYwBkAHUAZAB2AHUAdQB2AIcAdgCIAIcAhwCIAJkAiACaAJkAmQCaAKMAAAALAAoACgALABwACwAdABwAHAAdAC4AHQAvAC4ALgAvAEAALwBBAEAAQABBAFIAQQBTAFIAUgBTAGQAUwBlAGQAZABlAHYAZQB3AHYAdgB3AIgAdwCJAIgAiACJAJoAiQCbAJoAmgCbAKMAAAAMAAsACwAMAB0ADAAeAB0AHQAeAC8AHgAwAC8ALwAwAEEAMABCAEEAQQBCAFMAQgBUAFMAUwBUAGUAVABmAGUAZQBmAHcAZgB4AHcAdwB4AIkAeACKAIkAiQCKAJsAigCcAJsAmwCcAKMAAAANAAwADAANAB4ADQAfAB4AHgAfADAAHwAxADAAMAAxAEIAMQBDAEIAQgBDAFQAQwBVAFQAVABVAGYAVQBnAGYAZgBnAHgAZwB5AHgAeAB5AIoAeQCLAIoAigCLAJwAiwCdAJwAnACdAKMAAAAOAA0ADQAOAB8ADgAgAB8AHwAgADEAIAAyADEAMQAyAEMAMgBEAEMAQwBEAFUARABWAFUAVQBWAGcAVgBoAGcAZwBoAHkAaAB6AHkAeQB6AIsAegCMAIsAiwCMAJ0AjACeAJ0AnQCeAKMAAAAPAA4ADgAPACAADwAhACAAIAAhADIAIQAzADIAMgAzAEQAMwBFAEQARABFAFYARQBXAFYAVgBXAGgAVwBpAGgAaABpAHoAaQB7AHoAegB7AIwAewCNAIwAjACNAJ4AjQCfAJ4AngCfAKMAAAAQAA8ADwAQACEAEAAiACEAIQAiADMAIgA0ADMAMwA0AEUANABGAEUARQBGAFcARgBYAFcAVwBYAGkAWABqAGkAaQBqAHsAagB8AHsAewB8AI0AfACOAI0AjQCOAJ8AjgCgAJ8AnwCgAKMAAAARABAAEAARACIAEQAjACIAIgAjADQAIwA1ADQANAA1AEYANQBHAEYARgBHAFgARwBZAFgAWABZAGoAWQBrAGoAagBrAHwAawB9AHwAfAB9AI4AfQCPAI4AjgCPAKAAjwChAKAAoAChAKMAAAASABEAEQASACMAEgAkACMAIwAkADUAJAA2ADUANQA2AEcANgBIAEcARwBIAFkASABaAFkAWQBaAGsAWgBsAGsAawBsAH0AbAB+AH0AfQB+AI8AfgCQAI8AjwCQAKEAkACiAKEAoQCiAKMAAAABABIAEgABACQAAQATACQAJAATADYAEwAlADYANgAlAEgAJQA3AEgASAA3AFoANwBJAFoAWgBJAGwASQBbAGwAbABbAH4AWwBtAH4AfgBtAJAAbQB/AJAAkAB/AKIAfwCRAKIAogCRAKMA"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 1968,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1968,
+      "byteLength": 1944,
+      "target": 34963
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 164,
+      "type": "VEC3",
+      "min": [
+        -1,
+        -1,
+        -0.9848077530122081
+      ],
+      "max": [
+        1,
+        1,
+        0.984807753012208
+      ]
+    },
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 164,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5123,
+      "count": 972,
+      "type": "SCALAR"
+    }
+  ]
+}

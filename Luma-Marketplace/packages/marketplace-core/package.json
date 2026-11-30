@@ -1,0 +1,18 @@
+{
+  "name": "@luma/core",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@aws-sdk/client-s3": "latest",
+    "@aws-sdk/s3-request-presigner": "latest",
+    "zod": "latest",
+    "@luma/shared": "workspace:*"
+  },
+  "devDependencies": {},
+  "type": "module",
+  "exports": {
+    "./payments": "./src/payments.ts",
+    "./storage": "./src/storage.ts",
+    "./storage-contract": "./src/storage-contract.ts"
+  }
+}

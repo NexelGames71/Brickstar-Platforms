@@ -1,0 +1,11 @@
+{
+  "name": "@luma/shared",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "zod": "latest"
+  },
+  "devDependencies": {},
+  "type": "module",
+  "exports": "./src/index.ts"
+}

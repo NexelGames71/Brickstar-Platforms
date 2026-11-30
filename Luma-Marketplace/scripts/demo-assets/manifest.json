@@ -1,0 +1,22 @@
+[
+  {
+    "name": "wayfinder-scout.obj",
+    "bytes": 55225,
+    "sha256": "bb2f9077de2effa11ca9704e1981aacbbf17ba7fcec2f7e8852f9e9b000be06d"
+  },
+  {
+    "name": "verdant-passage.obj",
+    "bytes": 13880,
+    "sha256": "91c282703e689d83ee92f9be843ad07461db0e278a2d2f2cebfbe5a6c875fd18"
+  },
+  {
+    "name": "glacial-matter.gltf",
+    "bytes": 8654,
+    "sha256": "b67ae511f4b485955d43f964e7a303ced24d83208110e5e68c0cd3b0131d240b"
+  },
+  {
+    "name": "pulse-circuit.wav",
+    "bytes": 705644,
+    "sha256": "a3d8f204b568e662135e187eb542b8cd918a123b2f6562957ee0058eb3f63ec6"
+  }
+]

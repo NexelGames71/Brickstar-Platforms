@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0a0c0f;
+  --panel: #11151a;
+  --panel-strong: #171c22;
+  --text: #f4f7f6;
+  --muted: #9aa5a1;
+  --luma: #62ddb1;
+  --luma-bright: #86ecc7;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-slate: var(--muted);
+  --color-luma: var(--luma);
+  --color-luma-bright: var(--luma-bright);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(98, 221, 177, 0.25); }
+:focus-visible { outline: 2px solid var(--luma); outline-offset: 3px; }
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--luma);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+.cinematic-image {
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 80px rgba(98, 221, 177, 0.06);
+}
+
+.hero-video {
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
